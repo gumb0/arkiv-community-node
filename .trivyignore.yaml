@@ -1,4 +1,20 @@
 # Findings tests/image-scan.sh accepts on purpose. Each entry names the
 # packages it covers, so the same CVE elsewhere still fails the scan,
 # and says why it is safe and when it comes out.
-vulnerabilities: []
+vulnerabilities:
+  - id: CVE-2026-124709
+    purls:
+      - pkg:apk/alpine/libssl3
+      - pkg:apk/alpine/libcrypto3
+    statement: >-
+      The tunnel image. A leak in OpenSSL's QUIC streams; frpc is Go and
+      never loads OpenSSL, which only wget uses while the image builds.
+      Remove it when the Alpine pin moves to a release with 3.5.9-r2.
+  - id: CVE-2026-116587
+    purls:
+      - pkg:golang/github.com/go-jose/go-jose/v4
+    statement: >-
+      The tunnel image. Crafted RSA keys in a JWK set can stall go-jose;
+      frpc uses it only for OIDC logins, and the rendered frpc.toml
+      configures none. Remove it when the frp pin moves to a release
+      with go-jose 4.1.6.

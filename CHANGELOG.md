@@ -32,6 +32,11 @@ that.
   while the client logs. It works with tunnel servers on frp 0.61.1
   and later. `./setup.sh` rebuilds the tunnel image and restarts the
   tunnel with it.
+- The tunnel and snapshot images move to Alpine 3.22.8, pinned by
+  digest, which fixes known issues in musl, zlib and OpenSSL. One
+  OpenSSL issue, in QUIC, is left in the tunnel image, which does not
+  use it. The tunnel image used to take whatever `alpine:3.22` the
+  machine had pulled last.
 
 ## [0.4.1] - 2026-11-05
 

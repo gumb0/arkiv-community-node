@@ -1,0 +1,4 @@
+# Findings tests/image-scan.sh accepts on purpose. Each entry names the
+# packages it covers, so the same CVE elsewhere still fails the scan,
+# and says why it is safe and when it comes out.
+vulnerabilities: []

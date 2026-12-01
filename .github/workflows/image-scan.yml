@@ -1,0 +1,24 @@
+name: image-scan
+
+# Known vulnerabilities in the images this repository builds, and a
+# report on the images it pulls (tests/image-scan.sh). Weekly rather
+# than on push: a new advisory turns an unchanged image red, and the
+# run's failure email is the alert.
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # every Monday at 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  vulnerabilities:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # The network's client image pins, for the report.
+      - uses: actions/checkout@v5
+        with:
+          repository: Arkiv-Network/db-chain-networks
+          path: db-chain-networks
+      - run: ./tests/image-scan.sh
+        env:
+          NETWORK_DIR: db-chain-networks/networks/testnet/rabdi

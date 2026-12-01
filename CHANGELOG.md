@@ -27,6 +27,11 @@ that.
   execution side: the node peers with the boot nodes alone. The
   change follows the network operator's own node script. `./setup.sh`
   recreates the consensus container with it.
+- The tunnel client moves to frp 0.72.0. It fixes reconnects that
+  could hang after a failed write or a closed session, and a crash
+  while the client logs. It works with tunnel servers on frp 0.61.1
+  and later. `./setup.sh` rebuilds the tunnel image and restarts the
+  tunnel with it.
 
 ## [0.4.1] - 2026-11-05
 

@@ -18,3 +18,12 @@ vulnerabilities:
       frpc uses it only for OIDC logins, and the rendered frpc.toml
       configures none. Remove it when the frp pin moves to a release
       with go-jose 4.1.6.
+  - id: CVE-2026-124851
+    purls:
+      - pkg:deb/debian/libzstd1
+    statement: >-
+      The marketplace image. zstd can leak an internal buffer while it
+      decompresses data an attacker sends; nothing in the image
+      decompresses zstd at runtime. Node does not link libzstd, and only
+      apt uses it, while the image builds. Remove it when the trixie-slim
+      pin moves to an image with 1.5.7+dfsg-1+deb13u1.

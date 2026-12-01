@@ -37,6 +37,10 @@ that.
   OpenSSL issue, in QUIC, is left in the tunnel image, which does not
   use it. The tunnel image used to take whatever `alpine:3.22` the
   machine had pulled last.
+- The marketplace image moves to Node 22.23.5 on Debian 13
+  (`trixie-slim`). On Debian 12 the image carried known issues in apt,
+  PAM, zlib and zstd; on 13 only the zstd one is left, and nothing in
+  the image uses zstd while it runs.
 
 ## [0.4.1] - 2026-11-05
 

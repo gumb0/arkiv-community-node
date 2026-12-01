@@ -150,7 +150,9 @@ services:
   # monitors and the alerting setup: README.
   monitor:
     profiles: ["monitor"]
-    image: louislam/uptime-kuma:2.4.0@sha256:91e963bfda569ba115206e843febb446f473ab525add4e08b2b9e3beffa16985
+    # The slim image has no Chromium (for browser monitors) and no
+    # embedded MariaDB; the suggested monitors and SQLite need neither.
+    image: louislam/uptime-kuma:2.5.13-slim@sha256:4028be66c425621731407e992343d486f7b74e4e28956de032ce85552285beaa
     volumes:
       - kuma-data:/app/data
     ports:

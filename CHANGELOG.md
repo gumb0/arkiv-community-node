@@ -41,6 +41,11 @@ that.
   (`trixie-slim`). On Debian 12 the image carried known issues in apt,
   PAM, zlib and zstd; on 13 only the zstd one is left, and nothing in
   the image uses zstd while it runs.
+- The monitor moves to Uptime Kuma 2.5.13, which has security fixes
+  since 2.4.0, in its slim image: it leaves out Chromium and the
+  embedded MariaDB, which the suggested monitors and SQLite do not
+  need, and with them most of the full image's known issues. The
+  monitor's data is upgraded in place when it starts.
 
 ## [0.4.1] - 2026-11-05
 

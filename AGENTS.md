@@ -47,6 +47,15 @@ sysadmins.
 - `tests/ci.sh` is the entire test suite, runnable locally; it must pass
   before committing. CI runs the same script — do not add checks to the
   workflow directly.
+- The image scan (`tests/image-scan.sh`) fails on a high or critical
+  vulnerability that has a fix in an image this repo builds. The answer
+  is to move the pin (a base image digest, a release version) to one
+  with the fix, on a base image the repo already uses. Only a finding
+  the image cannot reach at runtime is accepted instead: an entry in
+  `.trivyignore.yaml`, scoped to its packages, saying why it is safe and
+  when it comes out. The entry is removed when the pin moves past the
+  fix. The images the stack pulls (the client images, Uptime Kuma) are
+  only reported: their fixes come from upstream.
 - The marketplace commands (`marketplace/`, run through `marketplace.sh`)
   are TypeScript on the official Arkiv SDK, run in a container so operators
   never install Node on the host. `records.ts` is the one place a record's

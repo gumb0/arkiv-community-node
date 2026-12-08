@@ -17,5 +17,9 @@
   "devDependencies": {
     "@types/node": "^22.0.0",
     "typescript": "^5.5.0"
+  },
+  "//": "ethers 6.17.0 pins ws 8.21.0, which has CVE-2026-140009. The override moves it to the version viem uses. Remove it when an ethers release pins ws 8.23.0 or later.",
+  "overrides": {
+    "ws": "8.23.1"
   }
 }

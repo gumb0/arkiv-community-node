@@ -37,10 +37,10 @@ that.
   OpenSSL issue, in QUIC, is left in the tunnel image, which does not
   use it. The tunnel image used to take whatever `alpine:3.22` the
   machine had pulled last.
-- The marketplace image moves to Node 22.23.5 on Debian 13
+- The marketplace image moves to Node 22.24.0 on Debian 13
   (`trixie-slim`). On Debian 12 the image carried known issues in apt,
-  PAM, zlib and zstd; on 13 only the zstd one is left, and nothing in
-  the image uses zstd while it runs.
+  PAM, zlib and zstd; on 13 one in zstd and one in glibc are left, and
+  nothing in the image reaches either while it runs.
 - The monitor moves to Uptime Kuma 2.5.13, which has security fixes
   since 2.4.0, in its slim image: it leaves out Chromium and the
   embedded MariaDB, which the suggested monitors and SQLite do not

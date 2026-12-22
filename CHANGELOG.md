@@ -49,6 +49,9 @@ that.
 - The marketplace image's Node base moves to a build of the same tag
   that has shadow 4.17.5, which fixes CVE-2026-150246, a local
   privilege escalation in `passwd`. The image does not run it.
+- The tunnel client moves to frp 0.72.1, which is built with a
+  `golang.org/x/net` that has the fix for CVE-2026-97044. It works
+  with a 0.72.0 tunnel server and with a 0.72.1 one.
 
 ## [0.4.1] - 2026-11-05
 

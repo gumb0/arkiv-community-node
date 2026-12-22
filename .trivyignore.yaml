@@ -28,14 +28,67 @@ vulnerabilities:
       The tunnel image. BusyBox's httpd can serve files outside a document
       root that is not configured; the image never runs httpd, only frpc.
       Remove it when the Alpine pin moves to a release with 1.37.0-r21.
-  - id: CVE-2026-116587
+  - id: CVE-2026-124747
     purls:
-      - pkg:golang/github.com/go-jose/go-jose/v4
+      - pkg:apk/alpine/busybox
+      - pkg:apk/alpine/busybox-binsh
+      - pkg:apk/alpine/ssl_client
     statement: >-
-      The tunnel image. Crafted RSA keys in a JWK set can stall go-jose;
-      frpc uses it only for OIDC logins, and the rendered frpc.toml
-      configures none. Remove it when the frp pin moves to a release
-      with go-jose 4.1.6.
+      The tunnel and snapshot images. BusyBox's wget can overflow a
+      buffer when it resumes a download over FTP. The tunnel image runs
+      wget while it builds, over HTTPS, and in its health check, over
+      HTTP against frpc's own status page; neither resumes a download.
+      The snapshot image downloads with curl. Remove it when the Alpine
+      pin moves to a release with 1.37.0-r24.
+  - id: CVE-2026-38754
+    purls:
+      - pkg:apk/alpine/busybox
+      - pkg:apk/alpine/busybox-binsh
+      - pkg:apk/alpine/ssl_client
+    statement: >-
+      The tunnel and snapshot images. BusyBox's shell can overflow a
+      buffer when it splits crafted input into words. In the tunnel
+      image the shell runs the build step and the health check, which
+      passes wget's output to grep and splits nothing from outside. The
+      snapshot image's script runs in bash. Remove it when the Alpine
+      pin moves to a release with 1.37.0-r22.
+  - id: CVE-2026-97044
+    purls:
+      - pkg:golang/stdlib
+    statement: >-
+      The tunnel image. Go spends too much CPU on a long, invalid
+      Unicode hostname. frpc takes hostnames only from the rendered
+      frpc.toml, which the operator's own values fill. Remove it when
+      the frp pin moves to a release built with Go 1.26.12 or later.
+  - id: CVE-2026-97048
+    purls:
+      - pkg:golang/stdlib
+    statement: >-
+      The tunnel image. A crafted Content-Type or Content-Disposition
+      header makes Go's HTTP server, reverse proxy or multipart reader
+      allocate too much. frpc's only HTTP listener is its status page,
+      which compose.yaml publishes on the host's loopback address, so
+      only someone already on the machine can send to it. Remove it
+      when the frp pin moves to a release built with Go 1.26.12 or
+      later.
+  - id: CVE-2026-97049
+    purls:
+      - pkg:golang/stdlib
+    statement: >-
+      The tunnel image. A long Content-Disposition header is kept in
+      memory past Go's parsing limits. frpc's only HTTP listener is its
+      status page, which compose.yaml publishes on the host's loopback
+      address, so only someone already on the machine can send to it.
+      Remove it when the frp pin moves to a release built with Go
+      1.26.12 or later.
+  - id: CVE-2026-97053
+    purls:
+      - pkg:golang/stdlib
+    statement: >-
+      The tunnel image. An HTTPS proxy can see a later HTTPS request of
+      a Go HTTP client that goes through it. The rendered frpc.toml
+      configures no proxy. Remove it when the frp pin moves to a
+      release built with Go 1.26.12 or later.
   - id: CVE-2026-124851
     purls:
       - pkg:deb/debian/libzstd1

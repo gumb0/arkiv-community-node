@@ -89,22 +89,3 @@ vulnerabilities:
       a Go HTTP client that goes through it. The rendered frpc.toml
       configures no proxy. Remove it when the frp pin moves to a
       release built with Go 1.26.12 or later.
-  - id: CVE-2026-124851
-    purls:
-      - pkg:deb/debian/libzstd1
-    statement: >-
-      The marketplace image. zstd can leak an internal buffer while it
-      decompresses data an attacker sends; nothing in the image
-      decompresses zstd at runtime. Node does not link libzstd, and only
-      apt uses it, while the image builds. Remove it when the trixie-slim
-      pin moves to an image with 1.5.7+dfsg-1+deb13u1.
-  - id: CVE-2026-136270
-    purls:
-      - pkg:deb/debian/libc6
-      - pkg:deb/debian/libc-bin
-    statement: >-
-      The marketplace image. glibc lets a local user gain root through a
-      setuid program and the OUTPUT_CHARSET environment variable. The
-      image runs one command, the Node CLI, and nothing in it starts a
-      setuid program. Remove it when the trixie-slim pin moves to an
-      image with 2.41-12+deb13u6.

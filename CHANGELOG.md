@@ -46,6 +46,9 @@ that.
   embedded MariaDB, which the suggested monitors and SQLite do not
   need, and with them most of the full image's known issues. The
   monitor's data is upgraded in place when it starts.
+- The marketplace image's Node base moves to a build of the same tag
+  that has shadow 4.17.5, which fixes CVE-2026-150246, a local
+  privilege escalation in `passwd`. The image does not run it.
 
 ## [0.4.1] - 2026-11-05
 

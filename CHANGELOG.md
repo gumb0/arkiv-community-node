@@ -27,31 +27,24 @@ that.
   execution side: the node peers with the boot nodes alone. The
   change follows the network operator's own node script. `./setup.sh`
   recreates the consensus container with it.
-- The tunnel client moves to frp 0.72.0. It fixes reconnects that
+- The tunnel client moves to frp 0.72.1. It fixes reconnects that
   could hang after a failed write or a closed session, and a crash
   while the client logs. It works with tunnel servers on frp 0.61.1
   and later. `./setup.sh` rebuilds the tunnel image and restarts the
   tunnel with it.
 - The tunnel and snapshot images move to Alpine 3.22.8, pinned by
-  digest, which fixes known issues in musl, zlib and OpenSSL. One
-  OpenSSL issue, in QUIC, is left in the tunnel image, which does not
-  use it. The tunnel image used to take whatever `alpine:3.22` the
+  digest, which fixes known issues in musl, zlib and OpenSSL. The
+  issues left in its OpenSSL and BusyBox are ones the images do not
+  reach. The tunnel image used to take whatever `alpine:3.22` the
   machine had pulled last.
 - The marketplace image moves to Node 22.24.0 on Debian 13
   (`trixie-slim`). On Debian 12 the image carried known issues in apt,
-  PAM, zlib and zstd; on 13 one in zstd and one in glibc are left, and
-  nothing in the image reaches either while it runs.
+  PAM, zlib and zstd.
 - The monitor moves to Uptime Kuma 2.5.13, which has security fixes
   since 2.4.0, in its slim image: it leaves out Chromium and the
   embedded MariaDB, which the suggested monitors and SQLite do not
   need, and with them most of the full image's known issues. The
   monitor's data is upgraded in place when it starts.
-- The marketplace image's Node base moves to a build of the same tag
-  that has shadow 4.17.5, which fixes CVE-2026-150246, a local
-  privilege escalation in `passwd`. The image does not run it.
-- The tunnel client moves to frp 0.72.1, which is built with a
-  `golang.org/x/net` that has the fix for CVE-2026-97044. It works
-  with a 0.72.0 tunnel server and with a 0.72.1 one.
 
 ## [0.4.1] - 2026-11-05
 

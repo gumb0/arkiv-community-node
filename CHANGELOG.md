@@ -12,6 +12,24 @@ that.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-28
+
+The beacon node keeps its boot nodes as trusted peers, so a node no
+longer stays at 0 peers after they answered slowly; the image pins
+come from the network's own file; every image moves to a newer base
+or release, and the images are scanned for known vulnerabilities
+each week.
+
+Upgrade notes: `git pull` and `./setup.sh --refresh`, not `./setup.sh`
+alone, so the clone of the network artifacts has `images.env`.
+
+### Added
+
+- A weekly scan of the images for known vulnerabilities
+  (`tests/image-scan.sh`). It fails on a high or critical one that
+  has a fix. The ones accepted, each with its reason, are in
+  `.trivyignore.yaml`.
+
 ### Changed
 
 - The image pins are read from `images.env`, which the network now
@@ -45,6 +63,8 @@ that.
   embedded MariaDB, which the suggested monitors and SQLite do not
   need, and with them most of the full image's known issues. The
   monitor's data is upgraded in place when it starts.
+- The marketplace commands move to viem 2.58.10 and ws 8.23.1, for
+  CVE-2026-140009 in ws 8.21.0.
 
 ## [0.4.1] - 2026-11-05
 
@@ -282,7 +302,8 @@ even if nothing else changed.
 First release: compose stack with checksum-verified setup, status
 script, tunnel and monitor profiles.
 
-[Unreleased]: https://github.com/gumb0/arkiv-community-node/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/gumb0/arkiv-community-node/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/gumb0/arkiv-community-node/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/gumb0/arkiv-community-node/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/gumb0/arkiv-community-node/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/gumb0/arkiv-community-node/compare/v0.3.0...v0.3.1
